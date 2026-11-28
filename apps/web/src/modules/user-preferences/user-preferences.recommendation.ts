@@ -23,7 +23,7 @@ export interface UserPreferenceRecommendationInput {
 export type RecommendedPreferences = Omit<UpsertUserPreferenceInputDTO, 'source'>;
 
 // will used this interface using map
-interface Rhythm {
+export interface Rhythm {
   focusDurationMinutes: number;
   shortBreakDurationMinutes: number;
 }
@@ -31,13 +31,13 @@ interface Rhythm {
 // ----------------------------------------------------------------
 // RULE TABLES: change the numbers here, the logic below stays the same
 // ----------------------------------------------------------------
-const PRESET_RHYTHMS: Record<'FOCUS_25' | 'FOCUS_45' | 'FOCUS_60', Rhythm> = {
+export const PRESET_RHYTHMS: Record<'FOCUS_25' | 'FOCUS_45' | 'FOCUS_60', Rhythm> = {
   FOCUS_25: { focusDurationMinutes: 25, shortBreakDurationMinutes: 5 },
   FOCUS_45: { focusDurationMinutes: 45, shortBreakDurationMinutes: 10 },
   FOCUS_60: { focusDurationMinutes: 60, shortBreakDurationMinutes: 15 },
 };
 
-const SMART_RHYTHM_BY_WORK_STYLE: Record<WorkStyle, Rhythm> = {
+export const SMART_RHYTHM_BY_WORK_STYLE: Record<WorkStyle, Rhythm> = {
   CODING: { focusDurationMinutes: 50, shortBreakDurationMinutes: 10 },
   DEEP_FOCUS: { focusDurationMinutes: 60, shortBreakDurationMinutes: 15 },
   MEETINGS_HEAVY: { focusDurationMinutes: 25, shortBreakDurationMinutes: 5 },
