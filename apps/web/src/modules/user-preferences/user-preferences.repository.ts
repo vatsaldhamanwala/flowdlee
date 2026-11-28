@@ -1,3 +1,4 @@
+import { UserPreferenceSource } from '@/generated/prisma';
 import { UpdateUserPreferenceInputDTO, UpsertUserPreferenceInputDTO } from './dto/user-preferences.dto';
 import { DbClient } from '@/server/db/prisma';
 
@@ -19,7 +20,7 @@ export class UserPreferenceRepository {
   }
 
   // update preference only some fields
-  async updateByUserId(userId: string, data: UpdateUserPreferenceInputDTO & { source: 'USER' }) {
+  async updateByUserId(userId: string, data: UpdateUserPreferenceInputDTO & { source?: UserPreferenceSource }) {
     return this.prisma.userPreference.update({
       where: { userId },
       data,
