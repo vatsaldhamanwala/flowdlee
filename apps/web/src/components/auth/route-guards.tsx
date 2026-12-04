@@ -30,18 +30,37 @@ export function ProtectedRoute({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
 
-// guard for /login and /register: logged-in people go to the dashboard
+// guard for /login and /register: logged-in people go straight to the dashboard,
+// but anyone who hasn't finished onboarding yet goes there first
 export function GuestRoute({ children }: { children: React.ReactNode }) {
-  const { status } = useAuth();
+  const { status, user } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
     if (status === 'authenticated') {
-      router.replace('/dashboard');
+      router.replace(user?.onboardingCompleted ? '/dashboard' : '/onboarding');
     }
-  }, [status, router]);
+  }, [status, user, router]);
 
   if (status !== 'unauthenticated') {
+    return <FullPageLoader />;
+  }
+
+  return <>{children}</>;
+}
+
+// guard for pages that require onboarding to be finished first (e.g. the dashboard)
+export function RequireOnboardingComplete({ children }: { children: React.ReactNode }) {
+  const { user } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (user && !user.onboardingCompleted) {
+      router.replace('/onboarding');
+    }
+  }, [user, router]);
+
+  if (!user?.onboardingCompleted) {
     return <FullPageLoader />;
   }
 

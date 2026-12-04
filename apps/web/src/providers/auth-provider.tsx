@@ -21,6 +21,7 @@ interface AuthContextValue {
   login: (input: Credentials) => Promise<void>;
   register: (input: RegisterInput) => Promise<{ loggedIn: boolean }>;
   logout: () => Promise<void>;
+  updateUser: (patch: Partial<UserResponseDTO>) => void;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -79,7 +80,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setStatus('unauthenticated');
   }
 
-  return <AuthContext.Provider value={{ user, status, login, register, logout }}> {children} </AuthContext.Provider>;
+  // patch the cached user locally, e.g. after onboarding submit flips onboardingCompleted
+  function updateUser(patch: Partial<UserResponseDTO>) {
+    setUser((current) => (current ? { ...current, ...patch } : current));
+  }
+
+  return <AuthContext.Provider value={{ user, status, login, register, logout, updateUser }}> {children} </AuthContext.Provider>;
 }
 
 export function useAuth() {
