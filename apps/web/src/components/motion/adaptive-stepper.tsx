@@ -130,6 +130,9 @@ export function AdaptiveStepper({
   const currentValue = clamp(Number.isFinite(suppliedValue) ? suppliedValue : lower, lower, upper);
   const previousValueRef = useRef(currentValue);
   const currentValueRef = useRef(currentValue);
+  // previousValueRef is only ever written after commit (in the layout effect below), never during
+  // render, so this read always reflects the last completed render's value, not a mid-render mutation
+  // eslint-disable-next-line react-hooks/refs
   const direction: StepDirection = currentValue === previousValueRef.current ? 0 : currentValue > previousValueRef.current ? 1 : -1;
 
   useLayoutEffect(() => {

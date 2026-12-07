@@ -148,6 +148,8 @@ export function CollapsibleTrigger({ className, children, onClick, disabled, ref
   const context = useCollapsibleContext('CollapsibleTrigger');
   const child = render as ReactElement<HTMLMotionProps<'button'>> | undefined;
   const childRef = child?.props.ref;
+  // mergeRefs only returns a setter callback here; it doesn't read .current during render
+  // eslint-disable-next-line react-hooks/refs
   const mergedRef = useMemo(() => mergeRefs(context.triggerRef, ref, childRef), [context.triggerRef, ref, childRef]);
   const unavailable = context.disabled || disabled || child?.props.disabled;
   const handleClick: NonNullable<HTMLMotionProps<'button'>['onClick']> = (event) => {

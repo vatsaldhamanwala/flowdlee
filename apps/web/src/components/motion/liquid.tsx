@@ -219,6 +219,9 @@ export function LiquidItem({
     blob.style.transformOrigin = 'center';
     blob.style.willChange = 'transform';
     portal.append(blob);
+    // synchronizing with an external system (an imperatively-created SVG node outside React's tree) -
+    // this state only exists to trigger the effect below once the node is attached
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setBlob(blob);
 
     return () => {
@@ -226,6 +229,10 @@ export function LiquidItem({
     };
   }, [context]);
 
+  // `blob` is a raw SVG DOM node held in state only to retrigger this effect once it exists;
+  // writing its own style/attributes directly is ordinary imperative DOM animation, not a
+  // mutation of React-managed state (identical in effect to `ref.current.style.x = y`)
+  // eslint-disable-next-line react-hooks/immutability
   useLayoutEffect(() => {
     const wrapper = wrapperRef.current;
     if (!wrapper || !blob || !context.getRoot()) return;
@@ -238,6 +245,7 @@ export function LiquidItem({
       wrapper.style.transform = transform;
       wrapper.style.width = `${box.width}px`;
       wrapper.style.height = `${box.height}px`;
+      // eslint-disable-next-line react-hooks/immutability
       blob.style.transform = transform;
       blob.setAttribute('width', String(box.width));
       blob.setAttribute('height', String(box.height));
