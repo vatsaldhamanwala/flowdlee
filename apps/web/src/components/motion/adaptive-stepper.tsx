@@ -196,7 +196,7 @@ export function AdaptiveStepper({
 
   return (
     <AdaptiveStepperContext.Provider value={context}>
-      <fieldset disabled={disabled} className={cn('relative isolate m-0 inline-block h-12 w-[13.5rem] border-0 p-0', className)}>
+      <fieldset disabled={disabled} className={cn('relative isolate m-0 inline-block h-12 w-54 border-0 p-0', className)}>
         <legend className="sr-only">{t('summary', { label: ariaLabel, value: valueText })}</legend>
         <Liquid blur={8} contrast={22} fill="var(--background)" className="size-full">
           {children}
