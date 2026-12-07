@@ -2,7 +2,7 @@
 
 import type { SubmitOnboardingResponseResultDTO } from '@/modules/onboarding-responses/onboarding-responses.service';
 import { ApiClientError } from '@/lib/api/client';
-import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef } from 'react';
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useReducer, useRef } from 'react';
 import { getOnboardingResponse, saveOnboardingResponse, submitOnboarding } from './onboarding.api';
 import { validateStep, type StepFieldErrors, type StepNumber } from './onboarding.schema';
 import { EMPTY_DRAFT, OnboardingDraft, TOTAL_STEPS } from './onboarding.types';
@@ -71,7 +71,9 @@ const OnboardingContext = createContext<OnboardingContextValue | null>(null);
 export function OnboardingProvider({ initialStep, children }: { initialStep: number; children: React.ReactNode }) {
   const [state, dispatch] = useReducer(reducer, { ...initialState, currentStep: initialStep });
   const stateRef = useRef(state);
-  stateRef.current = state;
+  useLayoutEffect(() => {
+    stateRef.current = state;
+  }, [state]);
 
   useEffect(() => {
     getOnboardingResponse()
