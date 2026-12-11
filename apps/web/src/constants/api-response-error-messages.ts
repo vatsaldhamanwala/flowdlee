@@ -44,3 +44,18 @@ export const USER_PREFERENCES = {
   RESET: 'User preferences reset to recommended.',
   NOT_FOUND: 'User preferences not found. Please complete onboarding first.',
 };
+
+export const DAILY_PLAN = {
+  CREATED: 'Daily plan created successfully.',
+  FETCHED: 'Daily plan fetched successfully.',
+  LIST_FETCHED: 'Daily plans fetched successfully.',
+  UPDATED: 'Daily plan updated successfully.',
+  NOT_FOUND: 'Daily plan not found.',
+  ALREADY_EXISTS: 'A daily plan already exists for this date.',
+  ONBOARDING_REQUIRED: 'Please complete onboarding first.',
+  PAST_DATE_NOT_ALLOWED: 'Cannot create a daily plan for a past date.',
+  INVALID_DATE: 'Date must look like 2026-01-31.',
+  INVALID_RANGE: '"from" must be on or before "to".',
+  RANGE_TOO_LARGE: 'Date range cannot exceed 90 days.',
+  INVALID_ID: 'Daily plan id must be a valid UUID.',
+};
