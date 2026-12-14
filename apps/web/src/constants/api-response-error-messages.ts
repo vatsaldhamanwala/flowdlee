@@ -59,3 +59,21 @@ export const DAILY_PLAN = {
   RANGE_TOO_LARGE: 'Date range cannot exceed 90 days.',
   INVALID_ID: 'Daily plan id must be a valid UUID.',
 };
+
+export const TASK = {
+  CREATED: 'Task created successfully.',
+  FETCHED: 'Task fetched successfully.',
+  LIST_FETCHED: 'Tasks fetched successfully.',
+  UPDATED: 'Task updated successfully.',
+  DELETED: 'Task deleted successfully.',
+  REORDERED: 'Tasks reordered successfully.',
+  NOT_FOUND: 'Task not found.',
+  DAILY_PLAN_NOT_FOUND: 'Daily plan not found.',
+  ONBOARDING_REQUIRED: 'Please complete onboarding first.',
+  TERMINAL_STATUS_LOCKED: 'This task is already completed, skipped, or cancelled and cannot be changed further.',
+  INVALID_ID: 'Task id must be a valid UUID.',
+  INVALID_DAILY_PLAN_ID: 'Daily plan id must be a valid UUID.',
+  INVALID_DATE: 'Date must look like 2026-01-31.',
+  INVALID_TASK_IDS: 'taskIds must be a non-empty list of unique task ids.',
+  SOME_TASKS_NOT_FOUND: "One or more taskIds don't exist or don't belong to you.",
+};
