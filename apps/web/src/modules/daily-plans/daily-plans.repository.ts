@@ -41,4 +41,9 @@ export class DailyPlanRepository {
       orderBy: { planDate: 'asc' },
     });
   }
+
+  // overwrite the planned/completed minute totals -> called by the tasks module whenever its tasks change
+  async updateTotalsById(id: string, totals: { totalPlannedMinutes: number; totalCompletedMinutes: number }) {
+    return this.prisma.dailyPlan.update({ where: { id }, data: totals });
+  }
 }
