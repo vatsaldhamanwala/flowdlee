@@ -1,22 +1,16 @@
-'use client';
-
-import { useAuth } from '@/providers/auth-provider';
-import { LogoutButton } from '../auth/logout-button';
+import { Sidebar } from './sidebar';
+import { Topbar } from './topbar';
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
-  const { user } = useAuth();
-
   return (
-    <div className="min-h-screen">
-      <nav className="flex items-center justify-between border-b px-6 py-4">
-        <span className="font-semibold">Flowdlee</span>
-        <div className="flex items-center gap-4">
-          <span className="text-muted-foreground text-sm">{user?.name}</span>
-          <LogoutButton />
-        </div>
-      </nav>
+    <div className="flex h-screen">
+      <Sidebar />
 
-      <main className="flex-1 p-4">{children}</main>
+      <div className="flex min-w-0 flex-1 flex-col overflow-y-auto">
+        <Topbar />
+
+        <main className="flex-1 p-6">{children}</main>
+      </div>
     </div>
   );
 }
