@@ -5,10 +5,14 @@ export function TaskGroupSection({
   label,
   tasks,
   onComplete,
+  onEdit,
+  onDelete,
 }: {
   label: string;
   tasks: TaskResponseDTO[];
   onComplete: (task: TaskResponseDTO) => void;
+  onEdit: (task: TaskResponseDTO) => void;
+  onDelete: (task: TaskResponseDTO) => void;
 }) {
   if (tasks.length === 0) return null;
 
@@ -20,9 +24,10 @@ export function TaskGroupSection({
           {tasks.length} {tasks.length === 1 ? 'task' : 'tasks'}
         </span>
       </h2>
+
       <div className="flex flex-col gap-3">
         {tasks.map((task) => (
-          <TaskRow key={task.id} task={task} onComplete={onComplete} />
+          <TaskRow key={task.id} task={task} onComplete={onComplete} onEdit={onEdit} onDelete={onDelete} />
         ))}
       </div>
     </section>
