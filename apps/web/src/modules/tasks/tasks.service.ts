@@ -134,7 +134,7 @@ export class TaskService {
       category: input.category,
       estimatedMinutes: input.estimatedMinutes,
       actualMinutes: input.actualMinutes,
-      dueTime: input.dueTime ? new Date(input.dueTime) : undefined,
+      dueTime: input.dueTime === undefined ? undefined : input.dueTime === null ? null : new Date(input.dueTime),
       status: input.status,
       dailyPlanId: input.dailyPlanId !== undefined ? nextDailyPlanId : undefined,
       useForAiPlanning: input.useForAiPlanning,

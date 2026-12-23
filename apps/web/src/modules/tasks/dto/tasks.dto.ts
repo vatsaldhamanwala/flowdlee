@@ -46,12 +46,12 @@ export interface CreateTaskDTO {
 // what the client can send to edit a task
 export interface UpdateTaskInputDTO {
   title?: string;
-  description?: string;
+  description?: string | null;
   priority?: TaskPriority;
-  category?: string;
+  category?: string | null;
   estimatedMinutes?: number;
   actualMinutes?: number;
-  dueTime?: string;
+  dueTime?: string | null;
   status?: TaskStatus;
   dailyPlanId?: string | null;
   useForAiPlanning?: boolean;
@@ -60,12 +60,12 @@ export interface UpdateTaskInputDTO {
 // what the repository needs to apply that edit -> dueTime converted to a Date
 export interface UpdateTaskDTO {
   title?: string;
-  description?: string;
+  description?: string | null;
   priority?: TaskPriority;
-  category?: string;
+  category?: string | null;
   estimatedMinutes?: number;
   actualMinutes?: number;
-  dueTime?: Date;
+  dueTime?: Date | null;
   status?: TaskStatus;
   dailyPlanId?: string | null;
   useForAiPlanning?: boolean;

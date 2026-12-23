@@ -1,8 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { createTask, updateTask } from '@/features/tasks/tasks.api';
-import type { CreateTaskInputDTO, TaskResponseDTO } from '@/modules/tasks/dto/tasks.dto';
+import { createTask, updateTask, deleteTask } from '@/features/tasks/tasks.api';
+import type { CreateTaskInputDTO, TaskResponseDTO, UpdateTaskInputDTO } from '@/modules/tasks/dto/tasks.dto';
 import { getTodayPlan } from './daily-plan.api';
 import type { DailyPlanWithTasks } from './daily-plan.types';
 
@@ -39,5 +39,29 @@ export function useTodayPlan() {
     setPlan((current) => (current ? { ...current, tasks: [...current.tasks, created] } : current));
   }, []);
 
-  return { plan, loading, completeTask, addTask, refetch };
+  // editing a task -> update the Planner only after the server confirms the change
+  const editTask = useCallback(async (id: string, changes: UpdateTaskInputDTO) => {
+    const updated = await updateTask(id, changes);
+
+    setPlan((current) => (current ? { ...current, tasks: current.tasks.map((task) => (task.id === id ? updated : task)) } : current));
+
+    return updated;
+  }, []);
+
+  // deleting a task -> remove it from the Planner only after the server confirms deletion
+  const removeTask = useCallback(async (id: string) => {
+    await deleteTask(id);
+
+    setPlan((current) => (current ? { ...current, tasks: current.tasks.filter((task) => task.id !== id) } : current));
+  }, []);
+
+  return {
+    plan,
+    loading,
+    completeTask,
+    addTask,
+    editTask,
+    removeTask,
+    refetch,
+  };
 }

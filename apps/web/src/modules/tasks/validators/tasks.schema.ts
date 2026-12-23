@@ -19,12 +19,12 @@ export const createTaskSchema = z.strictObject({
 export const updateTaskSchema = z
   .strictObject({
     title: z.string().trim().min(1, 'Title is required.').max(200, 'Title is too long.').optional(),
-    description: z.string().trim().max(2000, 'Description is too long.').optional(),
+    description: z.string().trim().max(2000, 'Description is too long.').nullable().optional(),
     priority: z.enum(TaskPriority).optional(),
-    category: z.string().trim().max(50, 'Category is too long.').optional(),
+    category: z.string().trim().max(50, 'Category is too long.').nullable().optional(),
     estimatedMinutes: z.number().int().min(1).max(600).optional(),
     actualMinutes: z.number().int().min(0).max(600).optional(),
-    dueTime: z.iso.datetime({ offset: true, error: 'dueTime must be a valid ISO datetime.' }).optional(),
+    dueTime: z.iso.datetime({ offset: true, error: 'dueTime must be a valid ISO datetime.' }).nullable().optional(),
     status: z.enum(TaskStatus).optional(),
     dailyPlanId: z.uuid(TASK.INVALID_DAILY_PLAN_ID).nullable().optional(),
     useForAiPlanning: z.boolean().optional(),
